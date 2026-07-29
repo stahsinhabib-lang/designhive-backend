@@ -1,3 +1,12 @@
+const cors= repuire('cors');
+app.use(cors({
+  origin: [
+    'https://designhivebd1-exd6x6ogd-tahsin4.vercel.app/',
+    'https://localhost:5173'
+  ],
+  credentials: true
+}));
+
 const dns = require('dns');
 dns.setDefaultResultOrder('ipv4first');
 dns.setServers(['8.8.8.8', '8.8.4.4']); // Google Public DNS ব্যবহার করা হচ্ছে
