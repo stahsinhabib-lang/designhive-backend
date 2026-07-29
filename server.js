@@ -15,7 +15,7 @@ dns.setServers(['8.8.8.8', '8.8.4.4']);
 app.use(
   cors({
     origin: [
-      'https://designhivebd1-frp2kyvfz-tahsin4.vercel.app/', // Removed trailing slash
+      'https://designhivebd1-54czkfw3c-tahsin4.vercel.app/', // Removed trailing slash
       'http://localhost:5173', // Changed to http unless using local SSL
     ],
     credentials: true,
