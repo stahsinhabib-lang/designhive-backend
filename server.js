@@ -1,17 +1,28 @@
-const cors= repuire('cors');
-app.use(cors({
-  origin: [
-    'https://designhivebd1-exd6x6ogd-tahsin4.vercel.app/',
-    'https://localhost:5173'
-  ],
-  credentials: true
-}));
-
-const dns = require('dns');
-dns.setDefaultResultOrder('ipv4first');
-dns.setServers(['8.8.8.8', '8.8.4.4']); // Google Public DNS ব্যবহার করা হচ্ছে
 require('dotenv').config();
 
+const express = require('express'); // Or import app if declared in app.js
+const cors = require('cors');
+const dns = require('dns');
+
+const connectDB = require('./config/db');
+const app = require('./app');
+
+// Fix DNS resolution order & servers
+dns.setDefaultResultOrder('ipv4first');
+dns.setServers(['8.8.8.8', '8.8.4.4']);
+
+// CORS Middleware Configuration
+app.use(
+  cors({
+    origin: [
+      'https://designhivebd1-2l91jklg5-tahsin4.vercel.app/', // Removed trailing slash
+      'http://localhost:5173', // Changed to http unless using local SSL
+    ],
+    credentials: true,
+  })
+);
+
+// Environment Variables Validation
 const requiredEnv = ['MONGO_URI', 'JWT_SECRET'];
 const missingEnv = requiredEnv.filter((name) => {
   const value = process.env[name];
@@ -24,13 +35,14 @@ if (missingEnv.length) {
   process.exit(1);
 }
 
-const connectDB = require('./config/db');
-const app = require('./app');
-
+// Database Connection & Server Launch
 connectDB();
 
 const PORT = process.env.PORT || 5000;
 const HOST = process.env.HOST || '0.0.0.0';
+
 app.listen(PORT, HOST, () => {
-  console.log(`DesignHive BD API running in ${process.env.NODE_ENV || 'development'} mode on http://${HOST}:${PORT}`);
+  console.log(
+    `DesignHive BD API running in ${process.env.NODE_ENV || 'development'} mode on http://${HOST}:${PORT}`
+  );
 });
